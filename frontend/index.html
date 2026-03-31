@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西藏地区异常事件监控系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ 西藏地区异常事件监控系统</h1>
+            <div class="header-info">
+                <span id="system-status" class="status normal">系统正常</span>
+                <span id="current-time"></span>
+            </div>
+        </header>
+
+        <main>
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="video-stream" autoplay muted></video>
+                    <canvas id="detection-canvas"></canvas>
+                </div>
+                <div class="video-status-bar">
+                    <span class="video-status-label">视频状态</span>
+                    <span id="stream-status" class="video-status-text">等待视频源...</span>
+                </div>
+
+                <div class="video-controls">
+                    <div class="control-group">
+                        <label>视频源:</label>
+                        <select id="video-source">
+                            <option value="camera">摄像头</option>
+                            <option value="file" selected>本地视频</option>
+                            <option value="stream">视频流URL</option>
+                        </select>
+                        <button id="btn-load-video" class="btn btn-secondary" type="button">加载视频</button>
+                        <input type="file" id="video-file" accept="video/*" style="display: none;">
+                    </div>
+
+                    <div class="control-group" id="video-path-group">
+                        <label>或输入路径:</label>
+                        <input type="text" id="video-path" placeholder="如: videoplayback.mp4" value="videoplayback.mp4">
+                        <button id="btn-load-path" class="btn btn-secondary" type="button">加载</button>
+                    </div>
+
+                    <div class="control-group">
+                        <button id="btn-start" class="btn btn-primary">开始检测</button>
+                        <button id="btn-stop" class="btn btn-secondary" disabled>停止检测</button>
+                        <button id="btn-screenshot" class="btn btn-secondary">截图</button>
+                    </div>
+
+                    <div class="control-group">
+                        <label>检测阈值:</label>
+                        <input type="range" id="confidence-threshold" min="0" max="100" value="50">
+                        <span id="threshold-value">50%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="detection-panel">
+                    <h3>检测结果</h3>
+                    <div id="detection-results" class="results-list">
+                        <p class="no-data">暂无检测数据</p>
+                    </div>
+                </div>
+
+                <div class="statistics-panel">
+                    <h3>统计信息</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">总检测数</span>
+                            <span id="stat-total" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">异常事件</span>
+                            <span id="stat-anomalies" class="stat-value warning">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">当前人数</span>
+                            <span id="stat-people" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">处理帧率</span>
+                            <span id="stat-fps" class="stat-value">0 FPS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-panel">
+                    <h3>异常告警</h3>
+                    <div id="alerts-list" class="alerts-list">
+                        <p class="no-data">暂无告警</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="image-modal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img id="modal-image" class="modal-content">
+        <div id="modal-caption"></div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
